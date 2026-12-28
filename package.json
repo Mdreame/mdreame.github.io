@@ -8,7 +8,9 @@
     "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 127.0.0.1",
-    "publish": "bash scripts/publish.sh"
+    "publish": "bash scripts/publish.sh",
+    "search": "python3 scripts/wiki-search.py",
+    "ollama": "\"/Volumes/SANDISK ELE/ai/ollama/启动 Ollama.command\""
   },
   "devDependencies": {
     "vitepress": "^1.6.4"
