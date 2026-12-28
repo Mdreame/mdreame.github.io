@@ -1,3 +1,8 @@
 {
-  "obsidian-git:push": "Mod+Alt+P"
+  "obsidian-git:push": [
+    {
+      "modifiers": ["Mod", "Alt"],
+      "key": "P"
+    }
+  ]
 }
