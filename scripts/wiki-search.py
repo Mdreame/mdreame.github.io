@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mywiki 本地语义搜索：用外接盘上的 Ollama + Qwen3-Embedding-8B 检索 docs 笔记。
+"""mywiki 本地语义搜索：用外接盘上的 Ollama + Qwen3-Embedding-4B 检索 docs 笔记。
 
 用法：
   python3 scripts/wiki-search.py "想找的内容"
@@ -26,6 +26,7 @@ LOCAL_CACHE = Path.home() / ".cache" / "mywiki-embed-index.json"
 QUERY_PREFIX = "Instruct: Given a web search query, retrieve relevant passages that answer the query.\nQuery: "
 CHUNK_SIZE = 700
 OVERLAP = 120
+IGNORED_NOTES = {"语义相关.md"}  # 自动生成的 Obsidian 结果页，不参与索引
 
 
 def cache_path():
@@ -36,7 +37,7 @@ def note_files():
     files = []
     for p in sorted(DOCS.rglob("*.md")):
         rel = p.relative_to(DOCS).as_posix()
-        if rel.startswith((".obsidian/", ".vitepress/")):
+        if rel.startswith((".obsidian/", ".vitepress/")) or p.name in IGNORED_NOTES:
             continue
         files.append(p)
     return files
@@ -159,6 +160,28 @@ def load_index(rebuild=False):
     return chunks
 
 
+def rank(query, chunks, top=5, exclude_note=None, dedup="section"):
+    """按语义相似度排序；dedup='note' 时每篇笔记只保留最高分片段。"""
+    qvec = embed([QUERY_PREFIX + query])[0]
+    scored = [
+        (cosine(qvec, c["vec"]), c)
+        for c in chunks
+        if not (exclude_note and c["note"] == exclude_note)
+    ]
+    scored.sort(key=lambda x: x[0], reverse=True)
+    seen = set()
+    result = []
+    for score, c in scored:
+        key = c["note"] if dedup == "note" else (c["note"], c["heading"])
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append((score, c))
+        if len(result) >= top:
+            break
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description="mywiki 本地语义搜索")
     ap.add_argument("query", help="要搜索的内容")
@@ -170,27 +193,11 @@ def main():
     if not chunks:
         raise SystemExit("docs 下没有找到可索引的笔记")
 
-    qvec = embed([QUERY_PREFIX + args.query])[0]
-    scored = []
-    for c in chunks:
-        score = cosine(qvec, c["vec"])
-        scored.append((score, c))
-    scored.sort(key=lambda x: x[0], reverse=True)
-
-    seen = set()
-    shown = 0
-    for score, c in scored:
-        key = (c["note"], c["heading"])
-        if key in seen:
-            continue
-        seen.add(key)
-        shown += 1
+    for shown, (score, c) in enumerate(rank(args.query, chunks, args.top), 1):
         snippet = c["text"].replace("\n", " ")[:180]
         label = f"{c['note']}" + (f" › {c['heading']}" if c["heading"] else "")
         print(f"\n{shown}. {label}   [相似度 {score:.3f}]")
         print(f"   {snippet}")
-        if shown >= args.top:
-            break
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@
     "preview": "vitepress preview docs --host 127.0.0.1",
     "publish": "bash scripts/publish.sh",
     "search": "python3 scripts/wiki-search.py",
+    "related": "python3 scripts/wiki-related.py --open",
     "ollama": "\"/Volumes/SANDISK ELE/ai/ollama/启动 Ollama.command\""
   },
   "devDependencies": {

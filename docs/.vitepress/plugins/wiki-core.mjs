@@ -9,10 +9,11 @@ import path from 'node:path'
  */
 
 const IGNORED_DIRS = new Set(['.vitepress', '.obsidian', '.git', 'node_modules'])
+const IGNORED_FILES = new Set(['语义相关.md']) // Obsidian 内自动生成的临时结果页
 
 function walk(dir, rel = '', exts = null, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+    if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name) || IGNORED_FILES.has(entry.name)) continue
     const relPath = rel ? `${rel}/${entry.name}` : entry.name
     if (entry.isDirectory()) {
       walk(path.join(dir, entry.name), relPath, exts, out)

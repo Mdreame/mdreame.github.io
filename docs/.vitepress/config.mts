@@ -55,6 +55,7 @@ export default defineConfig({
   description: '个人知识库 · Obsidian 写作，VitePress 发布',
   lastUpdated: true,
   cleanUrls: false,
+  srcExclude: ['语义相关.md'],
   markdown: {
     config(md) {
       wikiLinksPlugin(md, state)
