@@ -24,7 +24,7 @@ else
 fi
 
 echo "==> 推送到 GitHub（之后由 GitHub Actions 自动构建发布）"
-git push -u origin v5
+git push -u origin main
 
 REMOTE_URL="$(git remote get-url origin)"
 REPO_SLUG="$(echo "$REMOTE_URL" | sed -E 's#.*github\.com[:/]([^/]+/[^/]+)$#\1#' | sed -E 's#\.git$##')"
