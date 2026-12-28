@@ -1,5 +1,7 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
 .DS_Store
 *.log

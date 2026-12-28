@@ -1,0 +1,12 @@
+{
+  "attachmentFolderPath": "assets",
+  "newFileLocation": "root",
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    ".vitepress/",
+    ".vitepress/**"
+  ]
+}

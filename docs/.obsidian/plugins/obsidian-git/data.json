@@ -1,0 +1,13 @@
+{
+  "commitMessage": "更新笔记 {{date}}",
+  "commitDateFormat": "YYYY-MM-DD HH:mm:ss",
+  "autoSaveInterval": 0,
+  "autoPushInterval": 0,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": false,
+  "disablePush": false,
+  "pullBeforePush": true,
+  "showStatusBar": true,
+  "showBranchStatusBar": true,
+  "autoBackupAfterFileChange": false
+}
