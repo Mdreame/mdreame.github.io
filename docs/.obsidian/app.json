@@ -8,5 +8,6 @@
   "userIgnoreFilters": [
     ".vitepress/",
     ".vitepress/**"
-  ]
+  ],
+  "showInlineTitle": false
 }
