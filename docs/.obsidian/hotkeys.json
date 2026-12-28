@@ -4,5 +4,11 @@
       "modifiers": ["Mod", "Alt"],
       "key": "P"
     }
+  ],
+  "similar-notes:semantic-search": [
+    {
+      "modifiers": ["Mod", "Shift"],
+      "key": "O"
+    }
   ]
 }
