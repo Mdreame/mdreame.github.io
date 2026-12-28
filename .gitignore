@@ -2,6 +2,7 @@ node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 docs/.vitepress/.temp/
+docs/.obsidian/plugins/similar-notes/
 docs/语义相关.md
 docs/.obsidian/workspace.json
 docs/.obsidian/workspace-mobile.json
