@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
-MODEL = os.environ.get("WIKI_EMBED_MODEL", "qwen3-embedding:8b")
+MODEL = os.environ.get("WIKI_EMBED_MODEL", "qwen3-embedding:4b")
 EXTERNAL_CACHE = Path("/Volumes/SANDISK ELE/ai/ollama/wiki-index.json")
 LOCAL_CACHE = Path.home() / ".cache" / "mywiki-embed-index.json"
 QUERY_PREFIX = "Instruct: Given a web search query, retrieve relevant passages that answer the query.\nQuery: "
