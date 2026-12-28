@@ -1,0 +1,111 @@
+:root {
+  --vp-c-brand-1: #6366f1;
+  --vp-c-brand-2: #4f46e5;
+  --vp-c-brand-3: #4338ca;
+  --vp-c-brand-soft: rgba(99, 102, 241, 0.12);
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #a5b4fc;
+  --vp-c-brand-2: #818cf8;
+  --vp-c-brand-3: #6366f1;
+}
+
+/* Obsidian 风格双链 */
+a.wiki-link {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  border-bottom: 1px solid var(--vp-c-brand-soft);
+  padding: 0 1px;
+  border-radius: 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.wiki-link:hover {
+  background-color: var(--vp-c-brand-soft);
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+.wiki-unresolved {
+  color: var(--vp-c-text-3);
+  border-bottom: 1px dashed var(--vp-c-divider);
+  cursor: default;
+}
+
+.wiki-embed-caption {
+  display: none;
+}
+
+/* 页面底部的反向链接 */
+.wiki-backlinks {
+  margin-top: 48px;
+  padding: 16px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+
+.wiki-backlinks-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  letter-spacing: 0.02em;
+}
+
+.wiki-backlinks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wiki-backlinks-list li a {
+  display: inline-block;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+}
+
+.wiki-backlinks-list li a:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+/* 知识图谱 */
+.wiki-graph {
+  margin: 20px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+}
+
+.wiki-graph-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.wiki-graph-hover {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.wiki-graph-canvas {
+  display: block;
+  width: 100%;
+  height: 520px;
+  cursor: pointer;
+}

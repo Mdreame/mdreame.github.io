@@ -1,0 +1,16 @@
+{
+  "name": "mywiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Obsidian 写作 + VitePress 渲染 + GitHub Pages 一键发布的个人知识库",
+  "scripts": {
+    "dev": "vitepress dev docs --host 127.0.0.1",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --host 127.0.0.1",
+    "publish": "bash scripts/publish.sh"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
