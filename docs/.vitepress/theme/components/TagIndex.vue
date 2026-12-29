@@ -45,11 +45,11 @@ function pickTag(name: string) {
   <!-- 分类页：按分类分组的紧凑目录 -->
   <div v-else-if="mode === 'categories'" class="category-view">
     <nav class="category-nav">
-      <a v-for="cat in groupedCategories" :key="cat.name" :href="`#cat-${encodeURIComponent(cat.name)}`">
+      <a v-for="(cat, index) in groupedCategories" :key="cat.name" :href="`#cat-${index}`">
         {{ cat.name }}<sup>{{ cat.count }}</sup>
       </a>
     </nav>
-    <section v-for="cat in groupedCategories" :key="cat.name" class="category-group" :id="`cat-${encodeURIComponent(cat.name)}`">
+    <section v-for="(cat, index) in groupedCategories" :key="cat.name" class="category-group" :id="`cat-${index}`">
       <h2 class="category-name">{{ cat.name }} <span>{{ cat.count }}</span></h2>
       <div v-for="note in cat.notes" :key="note.file" class="category-row">
         <a :href="note.url">{{ note.title }}</a>

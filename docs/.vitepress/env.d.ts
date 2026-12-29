@@ -38,6 +38,7 @@ declare module 'virtual:wiki-tags' {
 interface WikiBaseView {
   name: string
   type: string
+  markers: string
   columns: { prop: string; label: string }[]
   rows: { title: string; url: string; cells: Record<string, string> }[]
   groups: { label: string; rows: { title: string; url: string; cells: Record<string, string> }[] }[] | null

@@ -38,7 +38,7 @@ export default defineConfig({
   description: '个人知识库 · Obsidian 写作，VitePress 发布',
   lastUpdated: true,
   cleanUrls: false,
-  srcExclude: ['语义相关.md'],
+  srcExclude: ['**/语义相关.md'],
   markdown: {
     config(md) {
       wikiLinksPlugin(md, state)
@@ -52,8 +52,8 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '分类', link: '/分类' },
       { text: '标签', link: '/标签' },
-      { text: '周记', link: '/周记' },
-      { text: '知识图谱', link: '/知识图谱' },
+      { text: '周记', link: '/cards/Week Notes' },
+      { text: '知识图谱', link: '/cards/知识图谱' },
     ],
     sidebar: false,
     search: { provider: 'local' },

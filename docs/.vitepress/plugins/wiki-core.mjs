@@ -307,10 +307,11 @@ function noteMeta(file, content) {
 /** 生成分类索引与标签索引数据 */
 export function buildTagData(state) {
   state.refresh()
-  const skip = new Set(['index.md', '分类.md', '标签.md', '周记.md', '语义相关.md'])
+  const skip = new Set(['index.md', '分类.md', '标签.md', 'Week Notes.md', '语义相关.md'])
   const notes = []
   for (const file of state.files) {
-    if (skip.has(file)) continue
+    // 笔记可能被整理进子文件夹，按文件名跳过索引页/临时结果页
+    if (skip.has(file) || skip.has(path.posix.basename(file))) continue
     // 周记按文件夹归类（由 weeknotes-base.base 展示），不占用分类/标签
     if (file.startsWith('weeknotes/')) continue
     const content = fs.readFileSync(path.join(state.srcDir, file), 'utf8')
@@ -553,7 +554,7 @@ export function buildBaseData(state) {
   state.refresh()
   const notes = []
   for (const file of state.files) {
-    if (BASE_SKIP.has(file)) continue
+    if (BASE_SKIP.has(file) || BASE_SKIP.has(path.posix.basename(file))) continue
     const content = fs.readFileSync(path.join(state.srcDir, file), 'utf8')
     const fmEnd = content.startsWith('---\n') ? content.indexOf('\n---', 4) : -1
     const fm = fmEnd > 0 ? content.slice(0, fmEnd) : ''
@@ -600,6 +601,7 @@ export function buildBaseData(state) {
       return {
         name: view.name || '视图',
         type: view.type || 'table',
+        markers: view.markers || '',
         columns,
         rows: limited.map(({ _note, ...r }) => r),
         groups: groups ? groups.map((g) => ({ label: g.label, rows: g.rows.map(({ _note, ...r }) => r) })) : null,

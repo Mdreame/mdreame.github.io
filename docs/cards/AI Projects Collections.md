@@ -6,6 +6,8 @@ modified: 2026-10-09T08:01:02.547Z
 
 #AI
 
+# AI Projects Collections
+
 ![[assets/Snipaste_2026-10-09_15-54-56.webp]]
 
 - [A Waleable History Of Art](https://artmuseum.artfrompixels.com/)： 以馆藏视角查看著名画作

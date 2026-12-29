@@ -6,7 +6,10 @@ const props = defineProps<{ src: string; view?: string }>()
 
 const base = computed(() => {
   const key = props.src.replace(/\.base$/i, '').replace(/^\.\//, '')
-  return baseData.bases[key] || baseData.bases[key.split('/').pop() || ''] || null
+  const name = key.split('/').pop() || ''
+  // .base 文件可能被移动进子文件夹，按文件名兜底查找
+  const byName = Object.entries(baseData.bases).find(([k]) => k.split('/').pop() === name)
+  return baseData.bases[key] || byName?.[1] || baseData.bases[name] || null
 })
 
 const view = computed(() => {
@@ -42,7 +45,8 @@ function extraCells(row: { cells: Record<string, string> }) {
     </template>
 
     <div v-else-if="view.type === 'list'" class="wiki-base-list">
-      <div v-for="row in view.rows" :key="row.url" class="wiki-base-row">
+      <div v-for="(row, i) in view.rows" :key="row.url" class="wiki-base-row">
+        <span v-if="view.markers === 'number'" class="wiki-base-marker">{{ i + 1 }}.</span>
         <a :href="row.url">{{ row.title }}</a>
         <span v-if="extraCells(row).length" class="wiki-base-extra">
           {{ extraCells(row).map(([, v]) => v).filter(Boolean).join(' · ') }}
