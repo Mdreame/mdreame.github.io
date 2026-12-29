@@ -2,5 +2,9 @@ filters:
   and:
     - file.inFolder("weeknotes")
 views:
-  - type: table
+  - type: list
     name: 视图
+    sort:
+      - property: file.name
+        direction: DESC
+    markers: number

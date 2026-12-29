@@ -31,23 +31,6 @@ function detectBase(): string {
   return '/'
 }
 
-/** 根据 docs 目录里的笔记自动生成侧边栏 */
-function buildSidebar() {
-  const groups = new Map<string, { text: string; link: string }[]>()
-  for (const file of state.files) {
-    const key = file.replace(/\.md$/i, '')
-    if (key === 'index') continue
-    const parts = key.split('/')
-    const groupName = parts.length > 1 ? parts[0] : '笔记'
-    if (!groups.has(groupName)) groups.set(groupName, [])
-    groups.get(groupName)!.push({
-      text: parts.length > 1 ? parts.slice(1).join('/') : key,
-      link: '/' + key,
-    })
-  }
-  return [...groups.entries()].map(([text, items]) => ({ text, items }))
-}
-
 export default defineConfig({
   base: detectBase(),
   lang: 'zh-CN',
@@ -67,10 +50,12 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '双链示例', link: '/双链示例' },
+      { text: '分类', link: '/分类' },
+      { text: '标签', link: '/标签' },
+      { text: '周记', link: '/周记' },
       { text: '知识图谱', link: '/知识图谱' },
     ],
-    sidebar: buildSidebar(),
+    sidebar: false,
     search: { provider: 'local' },
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一篇', next: '下一篇' },

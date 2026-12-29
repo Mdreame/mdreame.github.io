@@ -1,30 +1,423 @@
+/* 纯文字风格：无卡片、无底色块，统一正文宽度，右侧保留本页目录 */
 :root {
-  --vp-c-brand-1: #6366f1;
-  --vp-c-brand-2: #4f46e5;
-  --vp-c-brand-3: #4338ca;
-  --vp-c-brand-soft: rgba(99, 102, 241, 0.12);
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f5f6f8;
+  --vp-c-bg-soft: #f9fafb;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-divider: #e5e7eb;
+  --vp-c-divider-light: #eceef1;
+  --vp-c-gutter: #e5e7eb;
+  --vp-c-text-1: #111827;
+  --vp-c-text-2: #6b7280;
+  --vp-c-text-3: #9ca3af;
+
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #1d4ed8;
+  --vp-c-brand-3: #1e40af;
+  --vp-c-brand: #2563eb;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.08);
+
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.94);
+  --vp-local-nav-bg-color: rgba(255, 255, 255, 0.94);
+  --vp-input-bg-color: #f5f6f8;
+
+  --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --vp-layout-max-width: 1440px;
+
+  --bt-title: #000000;
+  --bt-date-font: Georgia, "Times New Roman", serif;
 }
 
 .dark {
-  --vp-c-brand-1: #a5b4fc;
-  --vp-c-brand-2: #818cf8;
-  --vp-c-brand-3: #6366f1;
+  --vp-c-bg: #1a1a1a;
+  --vp-c-bg-alt: #262626;
+  --vp-c-bg-soft: #222222;
+  --vp-c-bg-elv: #1f1f1f;
+  --vp-c-divider: #333333;
+  --vp-c-divider-light: #2c2c2c;
+  --vp-c-gutter: #333333;
+  --vp-c-text-1: #ededed;
+  --vp-c-text-2: #a3a3a3;
+  --vp-c-text-3: #737373;
+
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand: #3b82f6;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.12);
+
+  --vp-nav-bg-color: rgba(26, 26, 26, 0.94);
+  --vp-local-nav-bg-color: rgba(26, 26, 26, 0.94);
+  --vp-input-bg-color: #262626;
+
+  --bt-title: #ffffff;
 }
 
-/* Obsidian 风格双链 */
+/* 全站去图标：所有 VitePress 图标、外链箭头、标题锚点一律不显示 */
+[class^='vpi-'],
+[class*=' vpi-'],
+.vpi-sun,
+.vpi-moon,
+.edit-link-icon,
+.vp-doc .header-anchor,
+:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank'])::after {
+  display: none !important;
+}
+
+/* 顶栏随页面滚动，不固定 */
+.VPNav {
+  position: relative !important;
+  top: 0 !important;
+  pointer-events: auto !important;
+}
+
+.VPContent {
+  padding-top: 0 !important;
+}
+
+/* 顶栏：不保留导航栏外壳，只留一行与正文同宽的纯文字 */
+.VPNavBar,
+.VPNavBar:not(.home),
+.VPNavBar.screen-open {
+  position: static !important;
+  height: auto !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  pointer-events: auto !important;
+}
+
+.VPNavBar .wrapper,
+.VPNavBar .container,
+.VPNavBar .content,
+.VPNavBar .content-body {
+  max-width: 784px !important;
+  height: auto !important;
+  padding: 0 32px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+.VPNavBar .wrapper {
+  padding-top: 28px !important;
+  padding-bottom: 12px !important;
+}
+
+.VPNavBar .container {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar .divider-line,
+.VPNavBar .content-body::before {
+  display: none !important;
+}
+
+.VPNavBarMenu + .appearance::before,
+.VPNavBarMenu + .translations::before,
+.VPNavBarMenu + .social-links::before,
+.VPNavBar .content-body > *::before {
+  display: none !important;
+}
+
+/* 去掉站名，只留纯文字导航 */
+.VPNavBar .title {
+  display: none !important;
+}
+
+.VPNavBar .content-body {
+  justify-content: flex-start !important;
+  gap: 20px !important;
+}
+
+.VPNavBarMenu {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  order: 1;
+  margin-right: auto;
+}
+
+.VPNavBarMenuLink {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBarMenuLink:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* 搜索与深浅色切换合并为一组，放到最右 */
+.VPNavBarSearch {
+  order: 2;
+  flex: 0 0 auto !important;
+  padding-left: 0 !important;
+}
+
+.VPNavBarAppearance {
+  order: 3;
+}
+
+/* 搜索：纯文字「搜索」 */
+.VPNavBarSearch .DocSearch-Button {
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--vp-c-text-2);
+  transition: color 0.2s ease;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  background: transparent;
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarSearch .DocSearch-Search-Icon,
+.VPNavBarSearch .DocSearch-Button-Keys,
+.VPNavBarSearch .DocSearch-Button-Placeholder {
+  display: none !important;
+}
+
+.VPNavBarSearch .DocSearch-Button::after {
+  content: "搜索";
+  font-size: 14px;
+  font-weight: 400;
+  color: inherit;
+}
+
+/* 外观切换：纯文字「深色」/「浅色」 */
+.VPSwitchAppearance {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--vp-c-text-2);
+}
+
+.VPSwitchAppearance .check,
+.VPSwitchAppearance .sun,
+.VPSwitchAppearance .moon {
+  display: none !important;
+}
+
+.VPSwitchAppearance::after {
+  content: "深色";
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.dark .VPSwitchAppearance::after {
+  content: "浅色";
+}
+
+.VPNavBarHamburger {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.VPNavBarHamburger .container {
+  display: none !important;
+}
+
+.VPNavBarHamburger::after {
+  content: "菜单";
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+/* 页脚上下篇：纯文字 */
+.VPDocFooter .prev-next {
+  border-top: 1px dashed var(--vp-c-divider-light);
+}
+
+.VPDocFooter .pager-link {
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 0 !important;
+  background: transparent !important;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: transparent !important;
+}
+
+/* 统一正文宽度：首页、分类、标签、文章页的正文都在同一条线上 */
+.VPHome > .vp-doc.container {
+  max-width: 784px !important;
+  padding: 0 32px !important;
+  margin: 0 auto;
+}
+
+.VPDoc .container,
+.VPDoc:not(.has-sidebar) .container {
+  max-width: 784px !important;
+  margin: 0 auto;
+}
+
+.VPDoc .container > .content {
+  width: 100%;
+  max-width: 784px !important;
+  margin: 0 auto;
+}
+
+.VPDoc .content-container,
+.VPDoc.has-aside .content-container {
+  max-width: 784px !important;
+}
+
+/* 右侧本页目录放在正文右侧留白中，不挤压正文宽度 */
+@media (min-width: 1280px) {
+  .VPDoc .container,
+  .VPDoc:not(.has-sidebar) .container {
+    display: block !important;
+    position: relative;
+  }
+
+  .VPDoc .container > .aside {
+    position: absolute !important;
+    top: 0;
+    left: calc(100% + 24px);
+    width: 190px;
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.VPDocAsideOutline .outline-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+.VPLocalNav.empty {
+  display: none;
+}
+
+/* 正文排版 */
+.vp-doc {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--bt-title);
+}
+
+.vp-doc h1 {
+  font-size: 26px;
+  line-height: 1.4;
+  margin: 0 0 24px;
+}
+
+.vp-doc h2 {
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 40px 0 16px;
+  border-top: none;
+  padding-top: 0;
+}
+
+.vp-doc h3 {
+  font-size: 18px;
+  margin: 28px 0 10px;
+}
+
+.vp-doc p {
+  font-size: 15px;
+  margin: 14px 0;
+}
+
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+}
+
+.vp-doc blockquote {
+  border-left: 1px solid var(--vp-c-divider);
+  background: transparent;
+  padding: 2px 0 2px 16px;
+  color: var(--vp-c-text-2);
+  margin: 20px 0;
+}
+
+.vp-doc hr {
+  border-top: 1px dashed var(--vp-c-divider);
+  margin: 32px 0;
+}
+
+.vp-doc table {
+  font-size: 14px;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 1px solid var(--vp-c-divider);
+  padding: 8px 12px;
+}
+
+.vp-doc th {
+  background: transparent;
+}
+
+/* 代码块与行内代码也转为纯文字，仅用虚线分隔 */
+.vp-doc div[class*='language-'],
+.vp-doc pre {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px dashed var(--vp-c-divider-light);
+  border-bottom: 1px dashed var(--vp-c-divider-light);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.vp-doc div[class*='language-'] span.lang {
+  display: none !important;
+}
+
+.vp-doc :not(pre) > code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 0.92em;
+}
+
+/* Obsidian 双链：极简下划线 */
 a.wiki-link {
   color: var(--vp-c-brand-1);
   text-decoration: none;
-  border-bottom: 1px solid var(--vp-c-brand-soft);
+  border-bottom: 1px dotted var(--vp-c-brand-1);
   padding: 0 1px;
-  border-radius: 2px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  opacity: 0.95;
 }
 
 a.wiki-link:hover {
-  background-color: var(--vp-c-brand-soft);
-  border-bottom-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-2);
+  border-bottom-style: solid;
 }
 
 .wiki-unresolved {
@@ -37,54 +430,346 @@ a.wiki-link:hover {
   display: none;
 }
 
-/* 页面底部的反向链接 */
+/* 标签：纯文字，无底色块 */
+.wiki-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 14px;
+}
+
+.wiki-tag,
+.post-tag,
+.vp-doc .wiki-tag,
+.vp-doc .post-tag {
+  display: inline;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.wiki-tag:hover,
+.post-tag:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* 底部反向链接：纯文字列表 */
 .wiki-backlinks {
   margin-top: 48px;
-  padding: 16px 20px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
+  padding-top: 20px;
+  border-top: 1px dashed var(--vp-c-divider);
 }
 
 .wiki-backlinks-title {
-  margin: 0 0 10px;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  margin: 0 0 12px;
 }
 
 .wiki-backlinks-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .wiki-backlinks-list li a {
-  display: inline-block;
-  font-size: 13px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-bg);
-  border: 1px solid var(--vp-c-divider);
+  font-size: 14px;
+  color: var(--vp-c-text-1);
   text-decoration: none;
 }
 
 .wiki-backlinks-list li a:hover {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 
-/* 知识图谱 */
-.wiki-graph {
+/* 首页最近笔记：与正文拉开距离，低调纯文本列表 */
+.recent-notes {
+  margin-top: 64px;
+}
+
+.recent-notes-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  margin-bottom: 10px;
+}
+
+.vp-doc .recent-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.recent-list li {
+  padding: 4px 0;
+}
+
+.recent-list a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.recent-list a:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* 首页笔记列表流（标签页筛选结果复用） */
+.post-stream {
+  margin-top: 8px;
+}
+
+.post-item {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--vp-c-divider-light);
+}
+
+.post-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--bt-title);
+  margin: 0;
+}
+
+.post-title a {
+  color: var(--bt-title);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.post-describe {
+  font-size: 15px;
+  line-height: 1.5rem;
+  color: var(--vp-c-text-2);
+  margin: 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.post-date {
+  font-family: var(--bt-date-font);
+  color: var(--vp-c-text-3);
+}
+
+/* 分类页 */
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--vp-c-divider);
+}
+
+.category-nav a {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.category-nav a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.category-nav sup,
+.tag-box sup {
+  font-size: 10px;
+  color: var(--vp-c-text-3);
+  margin-left: 3px;
+}
+
+.category-group {
+  margin: 32px 0;
+}
+
+.category-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bt-title);
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+}
+
+.category-name span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  margin-left: 4px;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--vp-c-divider-light);
+}
+
+.category-row a {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.category-row a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.category-date {
+  font-family: var(--bt-date-font);
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+}
+
+/* Base 视图：纯文字表格/列表，无底色与卡片 */
+.wiki-base {
+  margin-top: 24px;
+}
+
+.wiki-base-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.vp-doc .wiki-base-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  padding: 6px 12px 6px 0;
+  border: none;
+  border-bottom: 1px dashed var(--vp-c-divider);
+  background: transparent;
+}
+
+.vp-doc .wiki-base-table td {
+  padding: 8px 12px 8px 0;
+  border: none;
+  border-bottom: 1px dashed var(--vp-c-divider-light);
+  color: var(--vp-c-text-1);
+}
+
+.wiki-base-table td a {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.wiki-base-table td a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.wiki-base-group-label {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin: 20px 0 4px;
+}
+
+.wiki-base-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--vp-c-divider-light);
+}
+
+.wiki-base-row a {
+  font-size: 15px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.wiki-base-row a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.wiki-base-extra,
+.wiki-base-empty {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+/* 标签页：纯文字标签 */
+.tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
   margin: 20px 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
+}
+
+.tag-box {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tag-box:hover {
+  color: var(--vp-c-text-1);
+}
+
+.tag-box.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.tag-result {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.tag-result-head {
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+  margin-bottom: 10px;
+}
+
+/* 知识图谱：去边框底色 */
+.wiki-graph {
+  margin: 24px 0;
+  border: none;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -92,10 +777,10 @@ a.wiki-link:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
+  padding: 8px 0;
   font-size: 12px;
-  color: var(--vp-c-text-2);
-  border-bottom: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+  border-bottom: 1px dashed var(--vp-c-divider-light);
 }
 
 .wiki-graph-hover {
@@ -108,4 +793,41 @@ a.wiki-link:hover {
   width: 100%;
   height: 520px;
   cursor: pointer;
+}
+
+/* 回到顶部：纯文字按钮 */
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 20;
+  padding: 0;
+  border: none;
+  border-bottom: 1px dotted var(--vp-c-text-3);
+  border-radius: 0;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.back-to-top:hover {
+  color: var(--vp-c-text-1);
+  border-bottom-color: var(--vp-c-text-1);
+}
+
+/* 页脚 */
+.VPFooter {
+  border-top: 1px dashed var(--vp-c-divider-light);
+  background: var(--vp-c-bg);
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
 }

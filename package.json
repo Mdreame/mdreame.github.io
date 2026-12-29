@@ -16,6 +16,7 @@
     "chat:think": "\"/Volumes/SANDISK ELE/ai/ollama/Ollama.app/Contents/Resources/ollama\" run qwen3:4b --think"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "yaml": "^2.9.1"
   }
 }

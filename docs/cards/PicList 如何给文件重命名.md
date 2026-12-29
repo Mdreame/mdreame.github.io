@@ -4,7 +4,7 @@ draft: false
 publish: true
 maturity: seed
 ---
-#seed
+#工具 #seed
 
 除了使用 PicList 上传图片到图床以外，偶尔还希望上传其他格式文件，比如 mp3 格式文件。我的图片文件放在腾讯云 COS 中，为了防止盗刷，我会选择开启重命名功能。
 

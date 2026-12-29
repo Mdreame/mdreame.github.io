@@ -4,7 +4,7 @@ draft: false
 publish: true
 maturity: seed
 ---
-#seed
+#AI #seed
 
 - [六耳玩AI](https://www.6rnav.com/products)
 - 使用 AI 通过寓言故事来解释概念：见[[/daily-fable|合集]]
