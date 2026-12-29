@@ -11,7 +11,9 @@
     "publish": "bash scripts/publish.sh",
     "search": "python3 scripts/wiki-search.py",
     "related": "python3 scripts/wiki-related.py --open",
-    "ollama": "\"/Volumes/SANDISK ELE/ai/ollama/启动 Ollama.command\""
+    "ollama": "\"/Volumes/SANDISK ELE/ai/ollama/启动 Ollama.command\"",
+    "chat": "\"/Volumes/SANDISK ELE/ai/ollama/Ollama.app/Contents/Resources/ollama\" run qwen3:4b-instruct-2507",
+    "chat:think": "\"/Volumes/SANDISK ELE/ai/ollama/Ollama.app/Contents/Resources/ollama\" run qwen3:4b --think"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.inFolder("Weekly Notes")
+    - file.inFolder("weeknotes")
 views:
   - type: table
     name: 视图

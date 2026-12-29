@@ -1,4 +1,4 @@
-# Weekly Notes 001
+# weeknotes-2026-W53
 
 ![[Pasted image 20261228180328.png]]
 
