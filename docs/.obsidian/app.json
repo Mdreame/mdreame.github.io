@@ -1,6 +1,6 @@
 {
   "attachmentFolderPath": "assets",
-  "newFileLocation": "root",
+  "newFileLocation": "folder",
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,
   "alwaysUpdateLinks": true,
@@ -10,5 +10,6 @@
     ".vitepress/**"
   ],
   "showInlineTitle": false,
-  "promptDelete": false
+  "promptDelete": false,
+  "newFileFolderPath": "cards"
 }

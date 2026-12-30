@@ -236,11 +236,23 @@ export function buildWikiData(state) {
   for (const file of state.files) {
     const source = file.replace(/\.md$/i, '')
     const content = fs.readFileSync(path.join(state.srcDir, file), 'utf8')
+    const sourceLines = content.replace(/\r\n/g, '\n').split('\n')
     for (const raw of extractWikiLinks(content)) {
       const target = resolveTarget(raw, state)
       if (target) {
         links.push({ source, target })
-        if (!backlinks[target].includes(source)) backlinks[target].push(source)
+        const list = backlinks[target]
+        if (!list.some((item) => item.source === source)) {
+          const hit = sourceLines.find((line) => line.includes(`[[${raw}]]`)) || ''
+          const snippet = hit
+            .replace(/^[#>\s*-]+/, '')
+            .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+            .replace(/\[\[([^\]]+)\]\]/g, '$1')
+            .replace(/[#`*_]/g, '')
+            .trim()
+            .slice(0, 140)
+          list.push({ source, snippet })
+        }
       }
     }
   }

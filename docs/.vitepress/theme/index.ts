@@ -6,6 +6,7 @@ import WikiGraph from './components/WikiGraph.vue'
 import TagIndex from './components/TagIndex.vue'
 import BaseView from './components/BaseView.vue'
 import BackToTop from './components/BackToTop.vue'
+import Sidebar from './components/Sidebar.vue'
 import './custom.css'
 
 export default {
@@ -13,7 +14,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-after': () => h(Backlinks),
-      'layout-bottom': () => h(BackToTop),
+      'layout-bottom': () => [h(Sidebar), h(BackToTop)],
     })
   },
   enhanceApp({ app }) {

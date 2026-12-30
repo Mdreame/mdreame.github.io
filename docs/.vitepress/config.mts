@@ -39,6 +39,14 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: false,
   srcExclude: ['**/语义相关.md'],
+  head: [
+    ['meta', { 'http-equiv': 'Cache-Control', content: 'no-cache, no-store, must-revalidate' }],
+    [
+      'script',
+      {},
+      `(function(){function bust(){if(location.search.indexOf('v=')!==-1)return;location.replace(location.pathname+'?v='+Date.now()+location.hash)}window.addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='LINK'||t.tagName==='SCRIPT')&&/\\/assets\\/(style|app)\\./.test(t.href||t.src||''))bust()},true)})();`,
+    ],
+  ],
   markdown: {
     config(md) {
       wikiLinksPlugin(md, state)

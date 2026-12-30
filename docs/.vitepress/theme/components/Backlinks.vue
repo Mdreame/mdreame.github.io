@@ -10,14 +10,18 @@ const items = computed(() => wiki.backlinks[key.value] || [])
 function linkHref(note: string) {
   return withBase('/' + note.split('/').map(encodeURIComponent).join('/') + '.html')
 }
+function pageTitle(note: string) {
+  return note.split('/').pop() || note
+}
 </script>
 
 <template>
   <section v-if="items.length" class="wiki-backlinks">
-    <h3 class="wiki-backlinks-title">反向链接 · 被以下笔记引用</h3>
+    <div class="wiki-backlinks-title">Linked References <span>{{ items.length }}</span></div>
     <ul class="wiki-backlinks-list">
-      <li v-for="item in items" :key="item">
-        <a :href="linkHref(item)">{{ item }}</a>
+      <li v-for="item in items" :key="item.source" class="wiki-backlinks-item">
+        <a :href="linkHref(item.source)">{{ pageTitle(item.source) }}</a>
+        <div v-if="item.snippet" class="wiki-backlinks-snippet">{{ item.snippet }}</div>
       </li>
     </ul>
   </section>

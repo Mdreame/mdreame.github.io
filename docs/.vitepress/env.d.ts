@@ -2,7 +2,7 @@
 
 declare module 'virtual:wiki-backlinks' {
   const data: {
-    backlinks: Record<string, string[]>
+    backlinks: Record<string, { source: string; snippet: string }[]>
     links: { source: string; target: string }[]
     notes: string[]
   }
