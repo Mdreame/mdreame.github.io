@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import tagData from 'virtual:wiki-tags'
 
 const props = defineProps<{ mode?: 'home' | 'categories' | 'tags' }>()
@@ -17,9 +17,15 @@ const groupedCategories = computed(() =>
 const tags = computed(() => [...tagData.tags].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN')))
 
 const activeTag = ref('')
-onMounted(() => {
+onMounted(async () => {
   const t = new URLSearchParams(window.location.search).get('tag')
-  if (t) activeTag.value = t
+  if (!t) return
+  activeTag.value = t
+  await nextTick()
+  const result = document.querySelector('.tag-result')
+  if (result && result.getBoundingClientRect().top > window.innerHeight - 120) {
+    result.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
 })
 const tagNotes = computed(() => {
   if (!activeTag.value) return []

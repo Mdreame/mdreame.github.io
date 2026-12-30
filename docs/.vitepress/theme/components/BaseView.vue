@@ -45,7 +45,12 @@ function extraCells(row: { cells: Record<string, string> }) {
     </template>
 
     <div v-else-if="view.type === 'list'" class="wiki-base-list">
-      <div v-for="(row, i) in view.rows" :key="row.url" class="wiki-base-row">
+      <div
+        v-for="(row, i) in view.rows"
+        :key="row.url"
+        class="wiki-base-row"
+        :class="{ 'has-marker': view.markers === 'number' }"
+      >
         <span v-if="view.markers === 'number'" class="wiki-base-marker">{{ i + 1 }}.</span>
         <a :href="row.url">{{ row.title }}</a>
         <span v-if="extraCells(row).length" class="wiki-base-extra">

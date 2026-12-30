@@ -46,6 +46,11 @@ export default defineConfig({
       {},
       `(function(){function bust(){if(location.search.indexOf('v=')!==-1)return;location.replace(location.pathname+'?v='+Date.now()+location.hash)}window.addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='LINK'||t.tagName==='SCRIPT')&&/\\/assets\\/(style|app)\\./.test(t.href||t.src||''))bust()},true)})();`,
     ],
+    [
+      'script',
+      {},
+      `(function(){try{if(window.innerWidth>=960&&localStorage.getItem('wiki-sidebar-collapsed')==='1')document.documentElement.classList.add('ls-collapsed')}catch(e){}})();`,
+    ],
   ],
   markdown: {
     config(md) {

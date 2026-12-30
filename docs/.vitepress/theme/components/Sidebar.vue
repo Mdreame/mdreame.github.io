@@ -7,8 +7,12 @@ const { isDark } = useData()
 const route = useRoute()
 const STORAGE_KEY = 'wiki-sidebar-collapsed'
 
-const collapsed = ref(false)
-const mobile = ref(false)
+// 桌面端：默认展开，收起状态记到 localStorage；移动端：默认收起，仅本次会话内可临时展开
+const desktopCollapsed = ref(false)
+const mobileOpen = ref(false)
+const isMobile = ref(false)
+
+const collapsed = computed(() => (isMobile.value ? !mobileOpen.value : desktopCollapsed.value))
 
 const navItems = [
   { text: '首页', link: '/' },
@@ -31,27 +35,34 @@ function isActive(link: string) {
 }
 
 function applyState() {
-  document.documentElement.classList.toggle('ls-collapsed', collapsed.value)
-  document.documentElement.classList.toggle('ls-mobile', mobile.value)
+  const root = document.documentElement
+  root.classList.toggle('ls-mobile', isMobile.value)
+  root.classList.toggle('ls-collapsed', !isMobile.value && desktopCollapsed.value)
+  root.classList.toggle('ls-mobile-open', isMobile.value && mobileOpen.value)
 }
 
 function toggleSidebar() {
-  collapsed.value = !collapsed.value
+  if (isMobile.value) {
+    mobileOpen.value = !mobileOpen.value
+    return
+  }
+  desktopCollapsed.value = !desktopCollapsed.value
   try {
-    localStorage.setItem(STORAGE_KEY, collapsed.value ? '1' : '0')
+    localStorage.setItem(STORAGE_KEY, desktopCollapsed.value ? '1' : '0')
   } catch {
     // 忽略隐私模式下的存储失败
   }
 }
 
 function closeSidebar() {
-  if (!mobile.value) return
-  collapsed.value = true
+  if (!isMobile.value) return
+  mobileOpen.value = false
 }
 
 function openSearch() {
   const btn = document.querySelector<HTMLButtonElement>('#local-search button, .VPNavBarSearch button')
   btn?.click()
+  if (isMobile.value) closeSidebar()
 }
 
 function toggleAppearance() {
@@ -60,18 +71,23 @@ function toggleAppearance() {
 }
 
 function onResize() {
-  mobile.value = window.innerWidth < 960
+  const nextMobile = window.innerWidth < 960
+  if (nextMobile !== isMobile.value) {
+    isMobile.value = nextMobile
+    if (nextMobile) mobileOpen.value = false
+  }
   applyState()
 }
 
 let observer: MutationObserver | null = null
 onMounted(() => {
-  mobile.value = window.innerWidth < 960
+  isMobile.value = window.innerWidth < 960
+  mobileOpen.value = false
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    collapsed.value = saved === null ? mobile.value : saved === '1'
+    desktopCollapsed.value = saved === '1'
   } catch {
-    collapsed.value = mobile.value
+    desktopCollapsed.value = false
   }
   applyState()
   window.addEventListener('resize', onResize)
@@ -82,27 +98,26 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('resize', onResize)
   observer?.disconnect()
-  document.documentElement.classList.remove('ls-collapsed', 'ls-mobile')
+  document.documentElement.classList.remove('ls-collapsed', 'ls-mobile', 'ls-mobile-open')
 })
 
-watch(collapsed, applyState)
-watch(mobile, applyState)
+watch([desktopCollapsed, mobileOpen, isMobile], applyState)
 </script>
 
 <template>
   <div class="ls-root">
     <button
-      v-if="collapsed"
       class="ls-reopen"
       type="button"
+      aria-label="展开导航"
       @click="toggleSidebar"
     >
       导航
     </button>
 
     <div
-      v-if="mobile && !collapsed"
       class="ls-backdrop"
+      aria-hidden="true"
       @click="closeSidebar"
     />
 

@@ -205,6 +205,41 @@ export function wikiLinksPlugin(md, state) {
     return emitLink(inlineState, match[1])
   }
 
+  /** 独占一行的 ![[xxx.base]] 作为块级组件渲染，避免被 <p> 包裹产生空段落与额外间距 */
+  md.block.ruler.before('paragraph', 'wiki_base_embed', (blockState, startLine, endLine, silent) => {
+    const pos = blockState.bMarks[startLine] + blockState.tShift[startLine]
+    const line = blockState.src.slice(pos, blockState.eMarks[startLine]).trim()
+    const match = /^!\[\[([^\]]+)\]\]$/.exec(line)
+    if (!match) return false
+    const { target, heading } = parseInner(match[1])
+    if (!/\.base$/i.test(target)) return false
+    if (silent) return true
+    const token = blockState.push('html_block', '', 0)
+    token.content = `<BaseView src="${escapeHtml(target)}"${heading ? ` view="${escapeHtml(heading)}"` : ''} />\n`
+    blockState.line = startLine + 1
+    return true
+  })
+
+  /** 笔记没有 H1 时，直接用文件名（或 frontmatter.title）作为页面标题 */
+  md.core.ruler.after('block', 'wiki_auto_h1', (rootState) => {
+    const file = currentFile(rootState.env)
+    if (/^index\.md$/i.test(file) || rootState.env?.frontmatter?.layout === 'home') return
+    if (rootState.tokens.some((t) => t.type === 'heading_open' && t.tag === 'h1')) return
+    const fmTitle = rootState.env?.frontmatter?.title
+    const title = String(fmTitle || path.posix.basename(file).replace(/\.md$/i, '')).trim()
+    if (!title) return
+    const open = new rootState.Token('heading_open', 'h1', 1)
+    open.markup = '#'
+    open.map = [0, 0]
+    const inline = new rootState.Token('inline', '', 0)
+    inline.content = title
+    inline.map = [0, 0]
+    inline.children = []
+    const close = new rootState.Token('heading_close', 'h1', -1)
+    close.markup = '#'
+    rootState.tokens.unshift(open, inline, close)
+  })
+
   md.inline.ruler.before('link', 'wiki_embed', embedRule)
   md.inline.ruler.before('link', 'wiki_link', linkRule)
 
@@ -219,7 +254,7 @@ export function wikiLinksPlugin(md, state) {
     const tags = [...line.matchAll(/#([^\s#]+)/g)].map((m) => m[1])
     const token = blockState.push('html_block', '', 0)
     token.content = `<div class="wiki-tags">${tags
-      .map((t) => `<a class="wiki-tag" href="/标签.html">#${escapeHtml(t)}</a>`)
+      .map((t) => `<a class="wiki-tag" href="/标签.html?tag=${encodeURIComponent(t)}">#${escapeHtml(t)}</a>`)
       .join('')}</div>\n`
     blockState.line = startLine + 1
     return true
@@ -263,7 +298,7 @@ const STAGE_TAGS = new Set(['seed', 'growing', 'tree', 'fruit'])
 const TAG_LINE_RE = /^#([^\s#]+)(?:\s+#[^\s#]+)*\s*$/
 
 /** 从单篇笔记提取标签、标题、摘要与日期（第一个 #标签 即分类） */
-function noteMeta(file, content) {
+function noteMeta(file, content, srcDir) {
   const lines = content.replace(/\r\n/g, '\n').split('\n')
   let fmEnd = -1
   if (lines[0]?.trim() === '---') {
@@ -310,7 +345,15 @@ function noteMeta(file, content) {
     .trim()
     .slice(0, 90)
 
-  const date = fm.match(/^created:\s*(\d{4}-\d{2}-\d{2})/m)?.[1] || ''
+  let date = fm.match(/^created:\s*(\d{4}-\d{2}-\d{2})/m)?.[1] || ''
+  // 未写 created 时回退到文件创建时间（Obsidian 新建笔记不会自动写 frontmatter）
+  if (!date && srcDir) {
+    try {
+      const st = fs.statSync(path.join(srcDir, file))
+      const d = st.birthtime && st.birthtime.getFullYear() > 1970 ? st.birthtime : st.mtime
+      date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    } catch {}
+  }
   const url = '/' + file.replace(/\.md$/i, '.html').split('/').map(encodeURIComponent).join('/')
 
   return { title, file, url, category, tags: contentTags, stage, summary, date }
@@ -330,7 +373,7 @@ export function buildTagData(state) {
     const fmEnd = content.startsWith('---\n') ? content.indexOf('\n---', 4) : -1
     const fm = fmEnd > 0 ? content.slice(0, fmEnd) : ''
     if (/^draft:\s*true/m.test(fm) || /^publish:\s*false/m.test(fm)) continue
-    notes.push(noteMeta(file, content))
+    notes.push(noteMeta(file, content, state.srcDir))
   }
 
   const groupBy = (key) => {
