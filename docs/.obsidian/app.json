@@ -11,5 +11,6 @@
   ],
   "showInlineTitle": false,
   "promptDelete": false,
-  "newFileFolderPath": "cards"
+  "newFileFolderPath": "cards",
+  "openBehavior": "file:cards/Home.md"
 }

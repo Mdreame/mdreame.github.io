@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.inFolder("cards")
+views:
+  - type: table
+    name: 视图
+    sort:
+      - property: file.ctime
+        direction: DESC
